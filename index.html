@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Imóveis Já - Aluguel e Venda</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Imóveis Já</h1>
+      <p>Anúncios de imóveis para aluguel e venda</p>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <h2>Novo anúncio</h2>
+        <form id="listing-form" class="grid-form">
+          <label>
+            Tipo de negócio
+            <select name="dealType" required>
+              <option value="">Selecione</option>
+              <option value="aluguel">Aluguel</option>
+              <option value="venda">Venda</option>
+            </select>
+          </label>
+
+          <label>
+            Título
+            <input type="text" name="title" placeholder="Ex: Apartamento com varanda" required />
+          </label>
+
+          <label>
+            Preço (R$)
+            <input type="number" name="price" min="0" step="1" placeholder="250000" required />
+          </label>
+
+          <label>
+            Localização
+            <input type="text" name="location" placeholder="Cidade / Bairro" required />
+          </label>
+
+          <label>
+            Quartos
+            <input type="number" name="bedrooms" min="0" step="1" required />
+          </label>
+
+          <label>
+            Banheiros
+            <input type="number" name="bathrooms" min="0" step="1" required />
+          </label>
+
+          <label>
+            Área (m²)
+            <input type="number" name="area" min="1" step="1" required />
+          </label>
+
+          <label class="full">
+            Descrição
+            <textarea name="description" rows="3" placeholder="Detalhes do imóvel..." required></textarea>
+          </label>
+
+          <button type="submit">Cadastrar anúncio</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Buscar anúncios</h2>
+        <div class="filters">
+          <label>
+            Tipo
+            <select id="filter-type">
+              <option value="todos">Todos</option>
+              <option value="aluguel">Aluguel</option>
+              <option value="venda">Venda</option>
+            </select>
+          </label>
+          <label>
+            Preço mínimo (R$)
+            <input id="filter-min-price" type="number" min="0" step="1" />
+          </label>
+          <label>
+            Preço máximo (R$)
+            <input id="filter-max-price" type="number" min="0" step="1" />
+          </label>
+          <label class="full">
+            Busca por título, localização ou descrição
+            <input id="filter-query" type="text" placeholder="Ex: casa, centro, piscina..." />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="clear-filters" type="button" class="secondary">Limpar filtros</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="list-header">
+          <h2>Anúncios</h2>
+          <span id="listing-count"></span>
+        </div>
+        <div id="listings" class="cards"></div>
+      </section>
+    </main>
+
+    <template id="listing-template">
+      <article class="card">
+        <div class="top-line">
+          <span class="badge"></span>
+          <button type="button" class="danger remove-btn">Remover</button>
+        </div>
+        <h3 class="title"></h3>
+        <p class="price"></p>
+        <p class="meta"></p>
+        <p class="description"></p>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
